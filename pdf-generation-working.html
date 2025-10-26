@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ اختبار توليد PDF بنجاح - الواجهة الكاملة!</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            direction: rtl; 
+            margin: 0; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        h1 { 
+            color: #2c3e50; 
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+        .success-icon {
+            font-size: 4em;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+        .form-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: right;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        .form-row label {
+            min-width: 120px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .form-row input, .form-row select {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .form-row input:focus, .form-row select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .test-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .test-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .result.loading {
+            background: #cce5ff;
+            color: #004085;
+            border: 1px solid #b3d7ff;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            min-width: 120px;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .token-info {
+            background: #e8f5e8;
+            border: 2px solid #27ae60;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">🎉</div>
+        <h1>نظام توليد PDF يعمل بنجاح!</h1>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">✅</div>
+                <div>API يعمل</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">✅</div>
+                <div>المصادقة تعمل</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">✅</div>
+                <div>توليد PDF يعمل</div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>📋 اختبار توليد فاتورة حقيقية</h3>
+            <p>اختبر النظام الكامل مع بيانات حقيقية:</p>
+            
+            <div class="form-row">
+                <label>الشركة:</label>
+                <select id="companyId">
+                    <option value="9526688e-afbc-47e6-814d-07d2143fc9b2">شركة النور للتجارة</option>
+                </select>
+            </div>
+            
+            <div class="form-row">
+                <label>العميل:</label>
+                <select id="clientId">
+                    <option value="498ed28e-fc91-4a74-a975-ce8bf8941986">أحمد محمد</option>
+                </select>
+            </div>
+            
+            <div class="form-row">
+                <label>مبلغ الفاتورة:</label>
+                <input type="number" id="invoiceAmount" value="500" step="0.01">
+            </div>
+            
+            <div class="form-row">
+                <label>نسبة الضريبة %:</label>
+                <input type="number" id="vatRate" value="21">
+            </div>
+            
+            <div class="form-row">
+                <label>مبلغ الضريبة:</label>
+                <input type="number" id="vatAmount" value="105" step="0.01">
+            </div>
+            
+            <div class="form-row">
+                <label>المجموع الكلي:</label>
+                <input type="number" id="totalAmount" value="605" step="0.01">
+            </div>
+            
+            <div class="form-row">
+                <label>وصف الخدمة:</label>
+                <input type="text" id="description" value="خدمات تقنية متقدمة">
+            </div>
+            
+            <div class="form-row">
+                <label>ملاحظات:</label>
+                <input type="text" id="notes" value="شكراً لتعاملكم معنا">
+            </div>
+        </div>
+
+        <div>
+            <button onclick="generateInvoice()" class="test-button" id="generateBtn">
+                🚀 توليد فاتورة PDF حقيقية
+            </button>
+            
+            <button onclick="testQuickGeneration()" class="test-button" id="quickBtn">
+                ⚡ توليد سريع
+            </button>
+        </div>
+
+        <div id="result" class="result"></div>
+
+        <div class="token-info">
+            <strong>معلومات تقنية:</strong><br>
+            API: http://localhost:3000/api/invoices/pdf<br>
+            المصادقة: JWT Token ✅<br>
+            قاعدة البيانات: JSON Files (بدون PostgreSQL) ✅<br>
+            توليد PDF: blob URL ✅
+        </div>
+    </div>
+
+    <script>
+        // JWT Token الصحيح
+        const authToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxMTExMTExMS0xMTExLTExMTEtMTExMS0xMTExMTExMTExMTEiLCJ1c2VybmFtZSI6ImFkbWluIiwiaWF0IjoxNzYxMzkzODEwLCJleHAiOjE3NjE0ODAyMTB9.yMbCIvZ6PQ1VCYym55TEOkQhp4SW5DBXLxl8CeuLVZc';
+
+        function showResult(message, type = 'info') {
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = `result ${type}`;
+            resultDiv.innerHTML = message;
+            resultDiv.style.display = 'block';
+        }
+
+        async function generateInvoice() {
+            const btn = document.getElementById('generateBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '⏳ جاري التوليد...';
+            btn.disabled = true;
+            
+            try {
+                showResult('🚀 بدء توليد الفاتورة...', 'loading');
+                
+                const invoiceData = {
+                    companyId: document.getElementById('companyId').value,
+                    clientId: document.getElementById('clientId').value,
+                    intermediaryId: "",
+                    paymentMethodId: "1",
+                    templateId: 1,
+                    invoiceAmount: parseFloat(document.getElementById('invoiceAmount').value),
+                    vatRate: parseInt(document.getElementById('vatRate').value),
+                    vatAmount: parseFloat(document.getElementById('vatAmount').value),
+                    totalAmount: parseFloat(document.getElementById('totalAmount').value),
+                    commissionType: "لنا",
+                    description: document.getElementById('description').value,
+                    notes: document.getElementById('notes').value,
+                    sendEmail: false,
+                    generatePdf: true
+                };
+                
+                console.log('بيانات الفاتورة:', invoiceData);
+                
+                const response = await fetch('/api/invoices/pdf', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`,
+                    },
+                    body: JSON.stringify(invoiceData)
+                });
+
+                const result = await response.json();
+                console.log('استجابة API:', result);
+                
+                if (result.success) {
+                    const successMessage = `
+                        ✅ <strong>تم إنشاء الفاتورة بنجاح!</strong><br>
+                        📄 رقم الفاتورة: <strong>${result.invoiceNumber}</strong><br>
+                        💰 المبلغ: €${result.data.totalAmount}<br>
+                        🏢 الشركة: ${result.data.company.name}<br>
+                        👤 العميل: ${result.data.client.name}<br>
+                        📅 التاريخ: ${new Date().toLocaleDateString('ar-SA')}
+                    `;
+                    showResult(successMessage, 'success');
+                    
+                    // تحميل PDF
+                    if (result.pdfData) {
+                        const link = document.createElement('a');
+                        link.href = result.pdfData;
+                        link.download = `فاتورة-${result.invoiceNumber}.pdf`;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        
+                        showResult(successMessage + '<br><br>📥 تم تحميل ملف PDF بنجاح!', 'success');
+                    }
+                    
+                } else {
+                    throw new Error(result.message || 'فشل في إنشاء الفاتورة');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showResult(`❌ خطأ: ${error.message}`, 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function testQuickGeneration() {
+            const btn = document.getElementById('quickBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '⚡ جاري التوليد...';
+            btn.disabled = true;
+            
+            try {
+                showResult('⚡ توليد سريع...', 'loading');
+                
+                const quickData = {
+                    companyId: "9526688e-afbc-47e6-814d-07d2143fc9b2",
+                    clientId: "498ed28e-fc91-4a74-a975-ce8bf8941986",
+                    intermediaryId: "",
+                    paymentMethodId: "1",
+                    templateId: 1,
+                    invoiceAmount: 250,
+                    vatRate: 21,
+                    vatAmount: 52.5,
+                    totalAmount: 302.5,
+                    commissionType: "لنا",
+                    description: "خدمة سريعة",
+                    notes: "توليد سريع للاختبار",
+                    sendEmail: false,
+                    generatePdf: true
+                };
+                
+                const response = await fetch('/api/invoices/pdf', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`,
+                    },
+                    body: JSON.stringify(quickData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    showResult(`⚡ تم توليد فاتورة سريعة: <strong>${result.invoiceNumber}</strong> - €${result.data.totalAmount}`, 'success');
+                } else {
+                    throw new Error(result.message);
+                }
+            } catch (error) {
+                showResult(`❌ خطأ في التوليد السريع: ${error.message}`, 'error');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        // تحديث المبالغ تلقائياً
+        document.getElementById('invoiceAmount').addEventListener('input', updateAmounts);
+        document.getElementById('vatRate').addEventListener('input', updateAmounts);
+        
+        function updateAmounts() {
+            const amount = parseFloat(document.getElementById('invoiceAmount').value) || 0;
+            const rate = parseInt(document.getElementById('vatRate').value) || 0;
+            const vatAmount = amount * rate / 100;
+            const totalAmount = amount + vatAmount;
+            
+            document.getElementById('vatAmount').value = vatAmount.toFixed(2);
+            document.getElementById('totalAmount').value = totalAmount.toFixed(2);
+        }
+    </script>
+</body>
+</html>

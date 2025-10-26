@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factuur Anis Ton B.V</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 13px;
+            line-height: 1.4;
+            color: #333;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 25px;
+            background: white;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+        }
+        
+        .company-details {
+            flex: 1;
+        }
+        
+        .company-main {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .company-type {
+            font-size: 16px;
+            color: #6c757d;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .company-info-table {
+            margin-top: 15px;
+        }
+        
+        .company-info-table td {
+            padding: 3px 8px;
+            font-size: 12px;
+        }
+        
+        .company-info-table td:first-child {
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .client-section {
+            flex: 1;
+            margin-left: 30px;
+        }
+        
+        .client-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+        }
+        
+        .client-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .client-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .client-address {
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+        
+        .invoice-info {
+            margin-top: 20px;
+            text-align: right;
+        }
+        
+        .invoice-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .invoice-details {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .invoice-details p {
+            margin-bottom: 5px;
+        }
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            border: 2px solid #343a40;
+        }
+        
+        .items-table th {
+            background-color: #343a40;
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .items-table th:nth-child(1) { width: 40%; }
+        .items-table th:nth-child(2) { width: 12%; text-align: center; }
+        .items-table th:nth-child(3) { width: 15%; text-align: right; }
+        .items-table th:nth-child(4) { width: 15%; text-align: right; }
+        .items-table th:nth-child(5) { width: 8%; text-align: center; }
+        .items-table th:nth-child(6) { width: 10%; text-align: right; }
+        
+        .items-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #dee2e6;
+            border-right: 1px solid #dee2e6;
+            font-size: 12px;
+        }
+        
+        .items-table td:nth-child(2),
+        .items-table td:nth-child(5) {
+            text-align: center;
+        }
+        
+        .items-table td:nth-child(3),
+        .items-table td:nth-child(4),
+        .items-table td:nth-child(6) {
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        .items-table tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .items-table tbody tr:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .totals-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+        }
+        
+        .totals-table {
+            width: 350px;
+            border: 2px solid #343a40;
+        }
+        
+        .totals-table tr {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .totals-table tr:last-child {
+            border-bottom: none;
+        }
+        
+        .totals-table .total-row {
+            background-color: #343a40;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .totals-table .total-row td:first-child {
+            color: white;
+        }
+        
+        .totals-table .total-row td:last-child {
+            color: white;
+        }
+        
+        .payment-info {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border-radius: 8px;
+            border: 2px solid #ffc107;
+        }
+        
+        .payment-info h4 {
+            color: #856404;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .payment-info p {
+            margin-bottom: 8px;
+            line-height: 1.5;
+            color: #664d03;
+        }
+        
+        .payment-amount {
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border: 1px solid #ffc107;
+            font-weight: bold;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        @media print {
+            body {
+                margin: 0;
+                padding: 15px;
+            }
+            
+            .header, .totals-table, .payment-info {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <div class="company-details">
+            <div class="company-main">{{company_postal_code}}</div>
+            <table class="company-info-table">
+                <tr>
+                    <td>KVK-nummer:</td>
+                    <td>{{company_kvk}}</td>
+                </tr>
+                <tr>
+                    <td>Btw-nummer:</td>
+                    <td>{{company_btw}}</td>
+                </tr>
+                <tr>
+                    <td>IBAN:</td>
+                    <td>{{iban}}</td>
+                </tr>
+                <tr>
+                    <td>BIC:</td>
+                    <td>{{bic}}</td>
+                </tr>
+            </table>
+            
+            <div class="company-type">Uitzendbureau</div>
+            <div class="company-main">{{company_name}}</div>
+        </div>
+        
+        <div class="client-section">
+            {{#if show_client}}
+            <div class="client-title">Aan:</div>
+            <div class="client-info">
+                <div class="client-name">{{client_name}}</div>
+                <div class="client-address">{{client_address}}</div>
+            </div>
+            {{/if}}
+        </div>
+        
+        <div class="invoice-info">
+            <div class="invoice-title">Factuur: {{invoice_number}}</div>
+            <div class="invoice-details">
+                <p><strong>Factuurdatum:</strong> {{issue_date}}</p>
+                <p><strong>Vervaldatum:</strong> {{due_date}}</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Items Table -->
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>Beschrijving</th>
+                <th>Aantal</th>
+                <th>Bedrag excl.btw</th>
+                <th>Bedrag incl. btw</th>
+                <th>BTW</th>
+                <th>Totaal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each items}}
+            <tr>
+                <td>{{description}}</td>
+                <td>{{quantity}}</td>
+                <td>€{{formatCurrency item_subtotal}}</td>
+                <td>€{{formatCurrency item_total}}</td>
+                <td>{{tax_rate}}%</td>
+                <td>€{{formatCurrency item_total}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    
+    <!-- Totals -->
+    <div class="totals-section">
+        <table class="totals-table">
+            <tr>
+                <td>Totaalbedrag excl. btw:</td>
+                <td>€{{formatCurrency subtotal}}</td>
+            </tr>
+            <tr>
+                <td>Btw hoog ({{main_tax_rate}}%):</td>
+                <td>€{{formatCurrency tax}}</td>
+            </tr>
+            <tr class="total-row">
+                <td>Totaalbedrag incl. btw:</td>
+                <td>€{{formatCurrency total}}</td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Payment Information -->
+    <div class="payment-info">
+        <h4>Betaling:</h4>
+        <div class="payment-amount">
+            Gelieve dit bedrag van €{{formatCurrency total}} over te maken voor: {{due_date}}
+        </div>
+        <p>Op rekeningnummer: <strong>{{iban}}</strong></p>
+        <p>T.n.v.: <strong>{{company_name}}</strong></p>
+        <p>O.v.v.: <strong>"{{invoice_number}}"</strong></p>
+    </div>
+    
+    <script>
+        function formatCurrency(amount) {
+            return parseFloat(amount).toFixed(2);
+        }
+    </script>
+</body>
+</html>

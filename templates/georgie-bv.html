@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factuur GEORGIE B.V</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #000;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 30px;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #000;
+            padding-bottom: 20px;
+        }
+        
+        .invoice-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+        
+        .invoice-number {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .dates-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .dates-left, .dates-right {
+            width: 48%;
+        }
+        
+        .date-row {
+            display: flex;
+            margin-bottom: 5px;
+        }
+        
+        .date-label {
+            font-weight: bold;
+            width: 100px;
+        }
+        
+        .company-section {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .company-info {
+            width: 48%;
+        }
+        
+        .company-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .company-address {
+            line-height: 1.4;
+        }
+        
+        .client-info {
+            width: 48%;
+        }
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        .items-table th {
+            background-color: #f5f5f5;
+            padding: 15px 10px;
+            text-align: left;
+            font-weight: bold;
+            border: 2px solid #000;
+        }
+        
+        .items-table th:nth-child(2),
+        .items-table th:nth-child(4) {
+            text-align: center;
+        }
+        
+        .items-table th:nth-child(3),
+        .items-table th:nth-child(5) {
+            text-align: right;
+        }
+        
+        .items-table td {
+            padding: 12px 10px;
+            border: 1px solid #ccc;
+            border-left: 2px solid #000;
+            border-right: 2px solid #000;
+        }
+        
+        .items-table td:nth-child(2),
+        .items-table td:nth-child(4) {
+            text-align: center;
+        }
+        
+        .items-table td:nth-child(3),
+        .items-table td:nth-child(5) {
+            text-align: right;
+        }
+        
+        .totals-section {
+            margin-left: auto;
+            width: 300px;
+        }
+        
+        .totals-table {
+            width: 100%;
+        }
+        
+        .totals-table tr {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ccc;
+        }
+        
+        .totals-table .total-row {
+            border-top: 2px solid #000;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .payment-info {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+        }
+        
+        .payment-info h4 {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .payment-info p {
+            margin-bottom: 5px;
+            line-height: 1.6;
+        }
+        
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <div class="invoice-title">FACTUUR</div>
+        <div class="invoice-number">{{invoice_number}}</div>
+    </div>
+    
+    <!-- Dates Section -->
+    <div class="dates-section">
+        <div class="dates-left">
+            <div class="date-row">
+                <span class="date-label">Factuurdatum:</span>
+                <span>{{issue_date}}</span>
+            </div>
+            <div class="date-row">
+                <span class="date-label">Vervaldatum:</span>
+                <span>{{due_date}}</span>
+            </div>
+        </div>
+        <div class="dates-right">
+            <div class="date-row">
+                <span class="date-label">Leverdatum:</span>
+                <span>{{delivery_date}}</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Company and Client Info -->
+    <div class="company-section">
+        <div class="company-info">
+            <div class="company-name">{{company_name}}</div>
+            <div class="company-address">
+                {{company_address}}
+            </div>
+        </div>
+        <div class="client-info">
+            {{#if show_client}}
+            <div class="client-details">
+                <strong>{{client_name}}</strong><br>
+                {{client_address}}
+                {{#if client_phone}}<br>{{client_phone}}{{/if}}
+            </div>
+            {{/if}}
+        </div>
+    </div>
+    
+    <!-- Items Table -->
+    <table class="items-table">
+        <thead>
+            <tr>
+                <th>Omschrijving</th>
+                <th>Aantal</th>
+                <th>Bedrag ex.btw</th>
+                <th>BTW</th>
+                <th>Totaal ex.btw</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each items}}
+            <tr>
+                <td>{{description}}</td>
+                <td>{{quantity}}</td>
+                <td>€{{formatCurrency item_subtotal}}</td>
+                <td>{{tax_rate}}%</td>
+                <td>€{{formatCurrency item_subtotal}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+    
+    <!-- Totals -->
+    <div class="totals-section">
+        <table class="totals-table">
+            <tr>
+                <td>Subtotaal:</td>
+                <td>€{{formatCurrency subtotal}}</td>
+            </tr>
+            <tr>
+                <td>Totaal BTW 21%:</td>
+                <td>€{{formatCurrency tax}}</td>
+            </tr>
+            <tr class="total-row">
+                <td>Totaal incl. BTW:</td>
+                <td>€{{formatCurrency total}}</td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Payment Information -->
+    <div class="payment-info">
+        <h4>Betaling:</h4>
+        <p>Wij verzoeken u het bedrag van €{{formatCurrency total}} uiterlijk {{due_date}} over te maken naar rekeningnummer {{iban}} ten name van {{company_name}} onder vermelding van factuurnummer {{invoice_number}}.</p>
+    </div>
+    
+    <script>
+        function formatCurrency(amount) {
+            return parseFloat(amount).toFixed(2);
+        }
+    </script>
+</body>
+</html>

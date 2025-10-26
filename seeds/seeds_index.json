@@ -1,0 +1,126 @@
+{
+  "seeds_project": {
+    "description": "مشروع البيانات التجريبية للنظام المالي",
+    "created_date": "2025-10-26",
+    "files": [
+      {
+        "name": "README_SEEDS.md",
+        "type": "documentation",
+        "description": "دليل شامل لاستخدام البيانات التجريبية مع التعليمات التفصيلية",
+        "content": "وثائق، تعليمات التشغيل، وإحصائيات شاملة"
+      },
+      {
+        "name": "run_all_seeds.sql",
+        "type": "script",
+        "description": "Script شامل يجمع كل العمليات في ملف واحد",
+        "usage": "تشغيل مباشر عبر psql أو تضمين في السكربت",
+        "operations": [
+          "إضافة الوسطاء (4 وسطاء)",
+          "إضافة الفواتير الرقمية (12 فاتورة)",
+          "تحديث أرصدة الوسطاء",
+          "عرض التقارير والإحصائيات"
+        ]
+      },
+      {
+        "name": "insert_intermediaries.sql",
+        "type": "script",
+        "description": "إضافة الوسطاء فقط مع تقارير مفصلة",
+        "operations": [
+          "حذف البيانات السابقة",
+          "إدراج 4 وسطاء مختلفين",
+          "عرض الوسطاء المضافين"
+        ]
+      },
+      {
+        "name": "insert_digital_invoices.sql",
+        "type": "script",
+        "description": "إضافة الفواتير الرقمية مع توزيع البيانات",
+        "operations": [
+          "حذف البيانات السابقة",
+          "إدراج 12 فاتورة رقمية",
+          "حساب مبالغ التوزيع",
+          "عرض الإحصائيات المفصلة"
+        ]
+      },
+      {
+        "name": "update_intermediary_balances.sql",
+        "type": "script",
+        "description": "تحديث أرصدة الوسطاء بناءً على الفواتير",
+        "operations": [
+          "حساب إجمالي التوزيعات لكل وسيط",
+          "تحديث الأرصدة الحالية",
+          "عرض التقارير الشاملة",
+          "مقارنة بين المدفوع وغير المدفوع"
+        ]
+      },
+      {
+        "name": "run_seeds.sh",
+        "type": "script",
+        "description": "Script bash للتشغيل التلقائي الكامل",
+        "usage": "./run_seeds.sh",
+        "operations": [
+          "طلب معاملات قاعدة البيانات",
+          "تشغيل جميع الـ SQL scripts بالتسلسل",
+          "عرض نتائج التشغيل",
+          "تشغيل استعلامات التحقق"
+        ]
+      }
+    ]
+  },
+  "generated_data": {
+    "intermediaries": {
+      "count": 4,
+      "types": ["intermediary", "financer"],
+      "balances": {
+        "شركة الوساطة التجارية المتقدمة": 25000,
+        "المؤسسة المالية للاستثمارات": 75000,
+        "شركة البوابة الرقمية": 15000,
+        "المجموعة التجارية الدولية": 40000
+      }
+    },
+    "digital_invoices": {
+      "count": 12,
+      "amounts": [100, 250, 500, 750, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 5000],
+      "payment_status": {
+        "paid": 6,
+        "unpaid": 6
+      },
+      "vat_rate": 21,
+      "distribution_ranges": {
+        "intermediary_percentage": "15-25%",
+        "company_percentage": "25-38%"
+      },
+      "total_amount": 21600,
+      "total_intermediary_share": 4865,
+      "total_company_share": 8780
+    }
+  },
+  "usage_instructions": {
+    "quick_start": {
+      "method_1": "تشغيل الشامل: psql -U user -d database -f run_all_seeds.sql",
+      "method_2": "تشغيل متسلسل: ./run_seeds.sh",
+      "method_3": "تشغيل منفصل: psql -U user -d database -f insert_intermediaries.sql && psql -U user -d database -f insert_digital_invoices.sql && psql -U user -d database -f update_intermediary_balances.sql"
+    },
+    "verification": {
+      "intermediaries": "SELECT * FROM intermediaries WHERE user_id = '9d388672-bd58-4df5-8fdc-cbead2df0920';",
+      "digital_invoices": "SELECT * FROM digital_invoices WHERE user_id = '9d388672-bd58-4df5-8fdc-cbead2df0920';",
+      "statistics": "SELECT COUNT(*) as total, SUM(invoice_amount) as sum FROM digital_invoices WHERE user_id = '9d388672-bd58-4df5-8fdc-cbead2df0920';"
+    }
+  },
+  "data_integrity": {
+    "user_id": "9d388672-bd58-4df5-8fdc-cbead2df0920",
+    "consistency_rules": [
+      "جميع الفواتير لها وسيط رئيسي محدد",
+      "النسب المئوية للمبالغ صحيحة",
+      "الضرائب محسوبة بشكل صحيح (21%)",
+      "أرصدة الوسطاء محدثة بناءً على التوزيعات"
+    ]
+  },
+  "testing_coverage": {
+    "payment_statuses": ["paid", "unpaid"],
+    "amount_ranges": ["100-5000 euros"],
+    "intermediary_types": ["intermediary", "financer"],
+    "distribution_variations": true,
+    "edge_cases": true
+  }
+}

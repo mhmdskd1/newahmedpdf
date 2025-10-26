@@ -1,0 +1,55 @@
+[
+  {
+    "name": "قالب تجريبي 1",
+    "description": "قالب للاختبار",
+    "templateData": {
+      "canvasWidth": 800,
+      "canvasHeight": 1100,
+      "elements": [
+        {
+          "id": "element-1761386871274-5wtiwdv6w",
+          "type": "company-data",
+          "x": 100,
+          "y": 100,
+          "width": 150,
+          "height": 40,
+          "style": {
+            "fontSize": 14,
+            "fontFamily": "Arial",
+            "fontWeight": "normal",
+            "color": "#000000",
+            "backgroundColor": "transparent",
+            "borderColor": "transparent",
+            "borderWidth": 1,
+            "textAlign": "left",
+            "padding": 5
+          }
+        },
+        {
+          "id": "element-1761386874622-0rqpltzb1",
+          "type": "static-text",
+          "x": 100,
+          "y": 100,
+          "width": 150,
+          "height": 40,
+          "content": "نص جديد",
+          "style": {
+            "fontSize": 14,
+            "fontFamily": "Arial",
+            "fontWeight": "normal",
+            "color": "#000000",
+            "backgroundColor": "transparent",
+            "borderColor": "transparent",
+            "borderWidth": 1,
+            "textAlign": "left",
+            "padding": 5
+          }
+        }
+      ]
+    },
+    "isActive": true,
+    "id": "4f57477f-eb0b-4f49-a5c7-155fccf48027",
+    "createdAt": "2025-10-25T10:09:27.920Z",
+    "updatedAt": "2025-10-25T10:09:27.920Z"
+  }
+]
